@@ -36,3 +36,24 @@ class Estudiante extends PersonaAcademica
     }
 }
 
+class Curso
+{
+    public $codigo;
+    public $nombre;
+    public $docenteTitular;
+    public $estudiantes = [];
+    public $calificaciones = [];
+
+    public function __construct($codigo, $nombre, Docente $docenteTitular)
+    {
+        $this->codigo = $codigo;
+        $this->nombre = $nombre;
+        $this->docenteTitular = $docenteTitular;
+    }
+
+    public function matricularEstudiante(Estudiante $estudiante)
+    {
+        $this->estudiantes[$estudiante->codigo] = $estudiante;
+    }
+}
+
